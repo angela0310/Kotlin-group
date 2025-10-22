@@ -1,0 +1,382 @@
+<html>
+<head>
+<title>MainPage.kt</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #2aacb8;}
+.s4 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+MainPage.kt</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">teamproject</span>
+
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">Image</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">background</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.*</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">lazy</span><span class="s2">.</span><span class="s1">LazyColumn</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">shape</span><span class="s2">.</span><span class="s1">CircleShape</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">shape</span><span class="s2">.</span><span class="s1">RoundedCornerShape</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material3</span><span class="s2">.</span><span class="s1">Icon</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material3</span><span class="s2">.</span><span class="s1">Text</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">runtime</span><span class="s2">.</span><span class="s1">Composable</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">Alignment</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">Modifier</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">draw</span><span class="s2">.</span><span class="s1">shadow</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">graphics</span><span class="s2">.</span><span class="s1">Color</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">ContentScale</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">res</span><span class="s2">.</span><span class="s1">painterResource</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">text</span><span class="s2">.</span><span class="s1">style</span><span class="s2">.</span><span class="s1">TextDecoration</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">tooling</span><span class="s2">.</span><span class="s1">preview</span><span class="s2">.</span><span class="s1">Preview</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">unit</span><span class="s2">.</span><span class="s1">dp</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">unit</span><span class="s2">.</span><span class="s1">sp</span>
+<span class="s1">import coil</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">AsyncImage</span>
+<span class="s1">import com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">teamproject</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">theme</span><span class="s2">.*</span>
+
+<span class="s1">@Composable</span>
+<span class="s0">fun </span><span class="s1">MainPage</span><span class="s2">() {</span>
+    <span class="s1">Box</span><span class="s2">(</span>
+        <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span>
+            <span class="s2">.</span><span class="s1">fillMaxSize</span><span class="s2">()</span>
+            <span class="s2">.</span><span class="s1">background</span><span class="s2">(</span><span class="s1">ReCoLaWhite</span><span class="s2">)</span>
+    <span class="s2">) {</span>
+        <span class="s1">Column</span><span class="s2">(</span>
+            <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">fillMaxSize</span><span class="s2">()</span>
+        <span class="s2">) {</span>
+            <span class="s1">HeaderSection</span><span class="s2">()</span>
+            <span class="s1">SearchBar</span><span class="s2">()</span>
+            <span class="s1">LazyColumn</span><span class="s2">(</span>
+                <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span>
+                    <span class="s2">.</span><span class="s1">fillMaxWidth</span><span class="s2">()</span>
+                    <span class="s2">.</span><span class="s1">weight</span><span class="s2">(</span><span class="s3">1f</span><span class="s2">)</span>
+                    <span class="s2">.</span><span class="s1">padding</span><span class="s2">(</span><span class="s1">horizontal </span><span class="s2">= </span><span class="s3">25</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">),</span>
+                <span class="s1">verticalArrangement </span><span class="s2">= </span><span class="s1">Arrangement</span><span class="s2">.</span><span class="s1">spacedBy</span><span class="s2">(</span><span class="s3">22</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">)</span>
+            <span class="s2">) {</span>
+                <span class="s1">item </span><span class="s2">{ </span><span class="s1">Spacer</span><span class="s2">(</span><span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">height</span><span class="s2">(</span><span class="s3">0</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">)) }</span>
+                <span class="s1">item </span><span class="s2">{</span>
+                    <span class="s1">PropertyCard</span><span class="s2">(</span>
+                        <span class="s1">title </span><span class="s2">= </span><span class="s4">&quot;The Zenith View&quot;</span><span class="s2">,</span>
+                        <span class="s1">address </span><span class="s2">= </span><span class="s4">&quot;210 Skyline Tower, Apt 42A, Portland, OR 97201&quot;</span><span class="s2">,</span>
+                        <span class="s1">location </span><span class="s2">= </span><span class="s4">&quot;York&quot;</span><span class="s2">,</span>
+                        <span class="s1">bedrooms </span><span class="s2">= </span><span class="s4">&quot;2 bedroom&quot;</span><span class="s2">,</span>
+                        <span class="s1">distance </span><span class="s2">= </span><span class="s4">&quot;2 mile&quot;</span><span class="s2">,</span>
+                        <span class="s1">imageUrl </span><span class="s2">= </span><span class="s4">&quot;https://api.builder.io/api/v1/image/assets/TEMP/752ca3325ccd0985df781dcdc1c2e7603b356211?width=274&quot;</span><span class="s2">,</span>
+                        <span class="s1">isRent </span><span class="s2">= </span><span class="s0">true</span>
+                    <span class="s2">)</span>
+                <span class="s2">}</span>
+                <span class="s1">item </span><span class="s2">{</span>
+                    <span class="s1">PropertyCard</span><span class="s2">(</span>
+                        <span class="s1">title </span><span class="s2">= </span><span class="s4">&quot;The Maplewood Haven&quot;</span><span class="s2">,</span>
+                        <span class="s1">address </span><span class="s2">= </span><span class="s4">&quot;45 Quiet Pond Drive, Maplewood, GA 30338&quot;</span><span class="s2">,</span>
+                        <span class="s1">location </span><span class="s2">= </span><span class="s4">&quot;Bath&quot;</span><span class="s2">,</span>
+                        <span class="s1">bedrooms </span><span class="s2">= </span><span class="s4">&quot;3 bedroom&quot;</span><span class="s2">,</span>
+                        <span class="s1">distance </span><span class="s2">= </span><span class="s4">&quot;6 mile&quot;</span><span class="s2">,</span>
+                        <span class="s1">imageUrl </span><span class="s2">= </span><span class="s4">&quot;https://api.builder.io/api/v1/image/assets/TEMP/fbd292bc127db43f080e66d6fb7a786f2fd219c4?width=274&quot;</span><span class="s2">,</span>
+                        <span class="s1">isRent </span><span class="s2">= </span><span class="s0">false</span>
+                    <span class="s2">)</span>
+                <span class="s2">}</span>
+                <span class="s1">item </span><span class="s2">{</span>
+                    <span class="s1">PropertyCard</span><span class="s2">(</span>
+                        <span class="s1">title </span><span class="s2">= </span><span class="s4">&quot;The Ocotillo Oasis&quot;</span><span class="s2">,</span>
+                        <span class="s1">address </span><span class="s2">= </span><span class="s4">&quot;88 Dry Creek Road, Unit B, Sedona, AZ 86336&quot;</span><span class="s2">,</span>
+                        <span class="s1">location </span><span class="s2">= </span><span class="s4">&quot;York&quot;</span><span class="s2">,</span>
+                        <span class="s1">bedrooms </span><span class="s2">= </span><span class="s4">&quot;2 bedroom&quot;</span><span class="s2">,</span>
+                        <span class="s1">distance </span><span class="s2">= </span><span class="s4">&quot;2 mile&quot;</span><span class="s2">,</span>
+                        <span class="s1">imageUrl </span><span class="s2">= </span><span class="s4">&quot;https://api.builder.io/api/v1/image/assets/TEMP/f402a07543d15e54bb34b705498e13d42120ae79?width=274&quot;</span><span class="s2">,</span>
+                        <span class="s1">isRent </span><span class="s2">= </span><span class="s0">true</span>
+                    <span class="s2">)</span>
+                <span class="s2">}</span>
+                <span class="s1">item </span><span class="s2">{ </span><span class="s1">Spacer</span><span class="s2">(</span><span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">height</span><span class="s2">(</span><span class="s3">0</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">)) }</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+        <span class="s1">BottomNavigationBar</span><span class="s2">(</span>
+            <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">align</span><span class="s2">(</span><span class="s1">Alignment</span><span class="s2">.</span><span class="s1">BottomCenter</span><span class="s2">)</span>
+        <span class="s2">)</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+
+<span class="s1">@Composable</span>
+<span class="s0">fun </span><span class="s1">HeaderSection</span><span class="s2">() {</span>
+    <span class="s1">Box</span><span class="s2">(</span>
+        <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span>
+            <span class="s2">.</span><span class="s1">fillMaxWidth</span><span class="s2">()</span>
+            <span class="s2">.</span><span class="s1">height</span><span class="s2">(</span><span class="s3">126</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">)</span>
+            <span class="s2">.</span><span class="s1">shadow</span><span class="s2">(</span>
+                <span class="s1">elevation </span><span class="s2">= </span><span class="s3">18.1</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">,</span>
+                <span class="s1">spotColor </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s3">0x40000000</span><span class="s2">),</span>
+                <span class="s1">ambientColor </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s3">0x40000000</span><span class="s2">)</span>
+            <span class="s2">)</span>
+            <span class="s2">.</span><span class="s1">background</span><span class="s2">(</span><span class="s1">ReCoLaHeaderBackground</span><span class="s2">)</span>
+            <span class="s2">.</span><span class="s1">padding</span><span class="s2">(</span><span class="s1">start </span><span class="s2">= </span><span class="s3">16</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">, </span><span class="s1">end </span><span class="s2">= </span><span class="s3">16</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">, </span><span class="s1">bottom </span><span class="s2">= </span><span class="s3">18</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">),</span>
+        <span class="s1">contentAlignment </span><span class="s2">= </span><span class="s1">Alignment</span><span class="s2">.</span><span class="s1">BottomCenter</span>
+    <span class="s2">) {</span>
+        <span class="s1">Row</span><span class="s2">(</span>
+            <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">fillMaxWidth</span><span class="s2">(),</span>
+            <span class="s1">horizontalArrangement </span><span class="s2">= </span><span class="s1">Arrangement</span><span class="s2">.</span><span class="s1">SpaceBetween</span><span class="s2">,</span>
+            <span class="s1">verticalAlignment </span><span class="s2">= </span><span class="s1">Alignment</span><span class="s2">.</span><span class="s1">Bottom</span>
+        <span class="s2">) {</span>
+            <span class="s1">AsyncImage</span><span class="s2">(</span>
+                <span class="s1">model </span><span class="s2">= </span><span class="s4">&quot;https://api.builder.io/api/v1/image/assets/TEMP/b5ebdcd08aa1f4916e51b56618412c3fe15f8438?width=70&quot;</span><span class="s2">,</span>
+                <span class="s1">contentDescription </span><span class="s2">= </span><span class="s4">&quot;&quot;</span><span class="s2">,</span>
+                <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span>
+                    <span class="s2">.</span><span class="s1">size</span><span class="s2">(</span><span class="s3">35</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">)</span>
+                    <span class="s2">.</span><span class="s1">shadow</span><span class="s2">(</span>
+                        <span class="s1">elevation </span><span class="s2">= </span><span class="s3">3.5</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">,</span>
+                        <span class="s1">spotColor </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s3">0x40000000</span><span class="s2">),</span>
+                        <span class="s1">ambientColor </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s3">0x40000000</span><span class="s2">)</span>
+                    <span class="s2">)</span>
+            <span class="s2">)</span>
+            <span class="s1">Text</span><span class="s2">(</span>
+                <span class="s1">text </span><span class="s2">= </span><span class="s4">&quot;ReCoLa&quot;</span><span class="s2">,</span>
+                <span class="s1">fontSize </span><span class="s2">= </span><span class="s3">24</span><span class="s2">.</span><span class="s1">sp</span><span class="s2">,</span>
+                <span class="s1">color </span><span class="s2">= </span><span class="s1">ReCoLaPrimaryText</span><span class="s2">,</span>
+                <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">align</span><span class="s2">(</span><span class="s1">Alignment</span><span class="s2">.</span><span class="s1">Bottom</span><span class="s2">)</span>
+            <span class="s2">)</span>
+            <span class="s1">AsyncImage</span><span class="s2">(</span>
+                <span class="s1">model </span><span class="s2">= </span><span class="s4">&quot;https://api.builder.io/api/v1/image/assets/TEMP/20b95a7b3473f452a5b65bb4078bac84c8540152?width=96&quot;</span><span class="s2">,</span>
+                <span class="s1">contentDescription </span><span class="s2">= </span><span class="s4">&quot;&quot;</span><span class="s2">,</span>
+                <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span>
+                    <span class="s2">.</span><span class="s1">size</span><span class="s2">(</span><span class="s3">48</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">)</span>
+                    <span class="s2">.</span><span class="s1">shadow</span><span class="s2">(</span>
+                        <span class="s1">elevation </span><span class="s2">= </span><span class="s3">4</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">,</span>
+                        <span class="s1">spotColor </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s3">0x40000000</span><span class="s2">),</span>
+                        <span class="s1">ambientColor </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s3">0x40000000</span><span class="s2">)</span>
+                    <span class="s2">)</span>
+            <span class="s2">)</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+
+<span class="s1">@Composable</span>
+<span class="s0">fun </span><span class="s1">SearchBar</span><span class="s2">() {</span>
+    <span class="s1">Row</span><span class="s2">(</span>
+        <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span>
+            <span class="s2">.</span><span class="s1">fillMaxWidth</span><span class="s2">()</span>
+            <span class="s2">.</span><span class="s1">padding</span><span class="s2">(</span><span class="s1">horizontal </span><span class="s2">= </span><span class="s3">28</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">)</span>
+            <span class="s2">.</span><span class="s1">padding</span><span class="s2">(</span><span class="s1">top </span><span class="s2">= </span><span class="s3">35</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">, </span><span class="s1">bottom </span><span class="s2">= </span><span class="s3">16</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">)</span>
+            <span class="s2">.</span><span class="s1">height</span><span class="s2">(</span><span class="s3">38</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">)</span>
+            <span class="s2">.</span><span class="s1">background</span><span class="s2">(</span><span class="s1">ReCoLaSearchBackground</span><span class="s2">, </span><span class="s1">RoundedCornerShape</span><span class="s2">(</span><span class="s3">15</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">))</span>
+            <span class="s2">.</span><span class="s1">padding</span><span class="s2">(</span><span class="s1">horizontal </span><span class="s2">= </span><span class="s3">15</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">),</span>
+        <span class="s1">verticalAlignment </span><span class="s2">= </span><span class="s1">Alignment</span><span class="s2">.</span><span class="s1">CenterVertically</span>
+    <span class="s2">) {</span>
+        <span class="s1">AsyncImage</span><span class="s2">(</span>
+            <span class="s1">model </span><span class="s2">= </span><span class="s4">&quot;https://api.builder.io/api/v1/image/assets/TEMP/d14e9b1adb3ffafe512a2e147ce575b8dc2a5bc7?width=46&quot;</span><span class="s2">,</span>
+            <span class="s1">contentDescription </span><span class="s2">= </span><span class="s4">&quot;&quot;</span><span class="s2">,</span>
+            <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">size</span><span class="s2">(</span><span class="s3">23</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">)</span>
+        <span class="s2">)</span>
+        <span class="s1">Spacer</span><span class="s2">(</span><span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">width</span><span class="s2">(</span><span class="s3">8</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">))</span>
+        <span class="s1">Text</span><span class="s2">(</span>
+            <span class="s1">text </span><span class="s2">= </span><span class="s4">&quot;search&quot;</span><span class="s2">,</span>
+            <span class="s1">fontSize </span><span class="s2">= </span><span class="s3">20</span><span class="s2">.</span><span class="s1">sp</span><span class="s2">,</span>
+            <span class="s1">color </span><span class="s2">= </span><span class="s1">ReCoLaPrimaryText</span><span class="s2">,</span>
+            <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">weight</span><span class="s2">(</span><span class="s3">1f</span><span class="s2">)</span>
+        <span class="s2">)</span>
+        <span class="s1">AsyncImage</span><span class="s2">(</span>
+            <span class="s1">model </span><span class="s2">= </span><span class="s4">&quot;https://api.builder.io/api/v1/image/assets/TEMP/43fc2e450303a1e27693e13df23d33cce36c4716?width=60&quot;</span><span class="s2">,</span>
+            <span class="s1">contentDescription </span><span class="s2">= </span><span class="s4">&quot;&quot;</span><span class="s2">,</span>
+            <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">size</span><span class="s2">(</span><span class="s3">30</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">, </span><span class="s3">31</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">)</span>
+        <span class="s2">)</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+
+<span class="s1">@Composable</span>
+<span class="s0">fun </span><span class="s1">PropertyCard</span><span class="s2">(</span>
+    <span class="s1">title: String</span><span class="s2">,</span>
+    <span class="s1">address: String</span><span class="s2">,</span>
+    <span class="s1">location: String</span><span class="s2">,</span>
+    <span class="s1">bedrooms: String</span><span class="s2">,</span>
+    <span class="s1">distance: String</span><span class="s2">,</span>
+    <span class="s1">imageUrl: String</span><span class="s2">,</span>
+    <span class="s1">isRent: Boolean</span>
+<span class="s2">) {</span>
+    <span class="s1">Box</span><span class="s2">(</span>
+        <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span>
+            <span class="s2">.</span><span class="s1">fillMaxWidth</span><span class="s2">()</span>
+            <span class="s2">.</span><span class="s1">height</span><span class="s2">(</span><span class="s3">142</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">)</span>
+            <span class="s2">.</span><span class="s1">background</span><span class="s2">(</span><span class="s1">ReCoLaCardBackground</span><span class="s2">, </span><span class="s1">RoundedCornerShape</span><span class="s2">(</span><span class="s3">15</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">))</span>
+            <span class="s2">.</span><span class="s1">padding</span><span class="s2">(</span><span class="s3">15</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">, </span><span class="s3">15</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">, </span><span class="s3">19</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">, </span><span class="s3">15</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">)</span>
+    <span class="s2">) {</span>
+        <span class="s1">Row</span><span class="s2">(</span>
+            <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">fillMaxSize</span><span class="s2">()</span>
+        <span class="s2">) {</span>
+            <span class="s1">AsyncImage</span><span class="s2">(</span>
+                <span class="s1">model </span><span class="s2">= </span><span class="s1">imageUrl</span><span class="s2">,</span>
+                <span class="s1">contentDescription </span><span class="s2">= </span><span class="s4">&quot;&quot;</span><span class="s2">,</span>
+                <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span>
+                    <span class="s2">.</span><span class="s1">width</span><span class="s2">(</span><span class="s3">137</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">)</span>
+                    <span class="s2">.</span><span class="s1">height</span><span class="s2">(</span><span class="s3">112</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">)</span>
+                    <span class="s2">.</span><span class="s1">background</span><span class="s2">(</span><span class="s1">Color</span><span class="s2">.</span><span class="s1">Gray</span><span class="s2">, </span><span class="s1">RoundedCornerShape</span><span class="s2">(</span><span class="s3">15</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">)),</span>
+                <span class="s1">contentScale </span><span class="s2">= </span><span class="s1">ContentScale</span><span class="s2">.</span><span class="s1">Crop</span>
+            <span class="s2">)</span>
+            <span class="s1">Spacer</span><span class="s2">(</span><span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">width</span><span class="s2">(</span><span class="s3">19</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">))</span>
+            <span class="s1">Column</span><span class="s2">(</span>
+                <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">fillMaxHeight</span><span class="s2">()</span>
+            <span class="s2">) {</span>
+                <span class="s1">Row</span><span class="s2">(</span>
+                    <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">fillMaxWidth</span><span class="s2">(),</span>
+                    <span class="s1">horizontalArrangement </span><span class="s2">= </span><span class="s1">Arrangement</span><span class="s2">.</span><span class="s1">SpaceBetween</span>
+                <span class="s2">) {</span>
+                    <span class="s1">Text</span><span class="s2">(</span>
+                        <span class="s1">text </span><span class="s2">= </span><span class="s1">title</span><span class="s2">,</span>
+                        <span class="s1">fontSize </span><span class="s2">= </span><span class="s3">14</span><span class="s2">.</span><span class="s1">sp</span><span class="s2">,</span>
+                        <span class="s1">color </span><span class="s2">= </span><span class="s1">ReCoLaPrimaryText</span><span class="s2">,</span>
+                        <span class="s1">textDecoration </span><span class="s2">= </span><span class="s1">TextDecoration</span><span class="s2">.</span><span class="s1">Underline</span><span class="s2">,</span>
+                        <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">weight</span><span class="s2">(</span><span class="s3">1f</span><span class="s2">)</span>
+                    <span class="s2">)</span>
+                <span class="s2">}</span>
+                <span class="s1">Spacer</span><span class="s2">(</span><span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">height</span><span class="s2">(</span><span class="s3">8</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">))</span>
+                <span class="s1">Text</span><span class="s2">(</span>
+                    <span class="s1">text </span><span class="s2">= </span><span class="s1">address</span><span class="s2">,</span>
+                    <span class="s1">fontSize </span><span class="s2">= </span><span class="s3">10</span><span class="s2">.</span><span class="s1">sp</span><span class="s2">,</span>
+                    <span class="s1">color </span><span class="s2">= </span><span class="s1">ReCoLaPrimaryText</span><span class="s2">,</span>
+                    <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">width</span><span class="s2">(</span><span class="s3">160</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">)</span>
+                <span class="s2">)</span>
+                <span class="s1">Spacer</span><span class="s2">(</span><span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">height</span><span class="s2">(</span><span class="s3">14</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">))</span>
+                <span class="s1">Row</span><span class="s2">(</span>
+                    <span class="s1">horizontalArrangement </span><span class="s2">= </span><span class="s1">Arrangement</span><span class="s2">.</span><span class="s1">spacedBy</span><span class="s2">(</span><span class="s3">8</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">)</span>
+                <span class="s2">) {</span>
+                    <span class="s1">PropertyBadge</span><span class="s2">(</span>
+                        <span class="s1">icon </span><span class="s2">= </span><span class="s4">&quot;https://api.builder.io/api/v1/image/assets/TEMP/f355a388faa1d820e15f7f13c4cc5616432ac197?width=22&quot;</span><span class="s2">,</span>
+                        <span class="s1">text </span><span class="s2">= </span><span class="s1">location</span>
+                    <span class="s2">)</span>
+                    <span class="s1">PropertyBadge</span><span class="s2">(</span>
+                        <span class="s1">icon </span><span class="s2">= </span><span class="s4">&quot;https://api.builder.io/api/v1/image/assets/TEMP/22923a180194d2a5ded5a3f5e07503968dc70ba3?width=20&quot;</span><span class="s2">,</span>
+                        <span class="s1">text </span><span class="s2">= </span><span class="s1">bedrooms</span>
+                    <span class="s2">)</span>
+                <span class="s2">}</span>
+                <span class="s1">Spacer</span><span class="s2">(</span><span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">height</span><span class="s2">(</span><span class="s3">12</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">))</span>
+                <span class="s1">Row</span><span class="s2">(</span>
+                    <span class="s1">verticalAlignment </span><span class="s2">= </span><span class="s1">Alignment</span><span class="s2">.</span><span class="s1">CenterVertically</span><span class="s2">,</span>
+                    <span class="s1">horizontalArrangement </span><span class="s2">= </span><span class="s1">Arrangement</span><span class="s2">.</span><span class="s1">spacedBy</span><span class="s2">(</span><span class="s3">4</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">)</span>
+                <span class="s2">) {</span>
+                    <span class="s1">AsyncImage</span><span class="s2">(</span>
+                        <span class="s1">model </span><span class="s2">= </span><span class="s4">&quot;https://api.builder.io/api/v1/image/assets/TEMP/d505bf92e61cfeedc0501eaee1f70e5f075b7e72?width=24&quot;</span><span class="s2">,</span>
+                        <span class="s1">contentDescription </span><span class="s2">= </span><span class="s4">&quot;&quot;</span><span class="s2">,</span>
+                        <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">size</span><span class="s2">(</span><span class="s3">12</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">)</span>
+                    <span class="s2">)</span>
+                    <span class="s1">Text</span><span class="s2">(</span>
+                        <span class="s1">text </span><span class="s2">= </span><span class="s1">distance</span><span class="s2">,</span>
+                        <span class="s1">fontSize </span><span class="s2">= </span><span class="s3">10</span><span class="s2">.</span><span class="s1">sp</span><span class="s2">,</span>
+                        <span class="s1">color </span><span class="s2">= </span><span class="s1">ReCoLaSecondaryText</span>
+                    <span class="s2">)</span>
+                <span class="s2">}</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">isRent</span><span class="s2">) {</span>
+            <span class="s1">Box</span><span class="s2">(</span>
+                <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span>
+                    <span class="s2">.</span><span class="s1">align</span><span class="s2">(</span><span class="s1">Alignment</span><span class="s2">.</span><span class="s1">TopEnd</span><span class="s2">)</span>
+                    <span class="s2">.</span><span class="s1">offset</span><span class="s2">(</span><span class="s1">x </span><span class="s2">= </span><span class="s3">19</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">, </span><span class="s1">y </span><span class="s2">= (-</span><span class="s3">15</span><span class="s2">).</span><span class="s1">dp</span><span class="s2">)</span>
+                    <span class="s2">.</span><span class="s1">width</span><span class="s2">(</span><span class="s3">53</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">)</span>
+                    <span class="s2">.</span><span class="s1">height</span><span class="s2">(</span><span class="s3">17</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">)</span>
+                    <span class="s2">.</span><span class="s1">shadow</span><span class="s2">(</span>
+                        <span class="s1">elevation </span><span class="s2">= </span><span class="s3">4</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">,</span>
+                        <span class="s1">shape </span><span class="s2">= </span><span class="s1">RoundedCornerShape</span><span class="s2">(</span><span class="s1">topStart </span><span class="s2">= </span><span class="s3">10</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">, </span><span class="s1">bottomStart </span><span class="s2">= </span><span class="s3">10</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">),</span>
+                        <span class="s1">spotColor </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s3">0x40000000</span><span class="s2">),</span>
+                        <span class="s1">ambientColor </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s3">0x40000000</span><span class="s2">)</span>
+                    <span class="s2">)</span>
+                    <span class="s2">.</span><span class="s1">background</span><span class="s2">(</span>
+                        <span class="s1">ReCoLaRentBadge</span><span class="s2">,</span>
+                        <span class="s1">RoundedCornerShape</span><span class="s2">(</span><span class="s1">topStart </span><span class="s2">= </span><span class="s3">10</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">, </span><span class="s1">bottomStart </span><span class="s2">= </span><span class="s3">10</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">)</span>
+                    <span class="s2">),</span>
+                <span class="s1">contentAlignment </span><span class="s2">= </span><span class="s1">Alignment</span><span class="s2">.</span><span class="s1">Center</span>
+            <span class="s2">) {</span>
+                <span class="s1">Text</span><span class="s2">(</span>
+                    <span class="s1">text </span><span class="s2">= </span><span class="s4">&quot;Rent&quot;</span><span class="s2">,</span>
+                    <span class="s1">fontSize </span><span class="s2">= </span><span class="s3">10</span><span class="s2">.</span><span class="s1">sp</span><span class="s2">,</span>
+                    <span class="s1">color </span><span class="s2">= </span><span class="s1">ReCoLaWhite</span>
+                <span class="s2">)</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+
+<span class="s1">@Composable</span>
+<span class="s0">fun </span><span class="s1">PropertyBadge</span><span class="s2">(</span><span class="s1">icon: String</span><span class="s2">, </span><span class="s1">text: String</span><span class="s2">) {</span>
+    <span class="s1">Row</span><span class="s2">(</span>
+        <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span>
+            <span class="s2">.</span><span class="s1">height</span><span class="s2">(</span><span class="s3">17</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">)</span>
+            <span class="s2">.</span><span class="s1">background</span><span class="s2">(</span><span class="s1">ReCoLaBadgeBackground</span><span class="s2">, </span><span class="s1">RoundedCornerShape</span><span class="s2">(</span><span class="s3">10</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">))</span>
+            <span class="s2">.</span><span class="s1">padding</span><span class="s2">(</span><span class="s1">horizontal </span><span class="s2">= </span><span class="s3">8</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">),</span>
+        <span class="s1">verticalAlignment </span><span class="s2">= </span><span class="s1">Alignment</span><span class="s2">.</span><span class="s1">CenterVertically</span><span class="s2">,</span>
+        <span class="s1">horizontalArrangement </span><span class="s2">= </span><span class="s1">Arrangement</span><span class="s2">.</span><span class="s1">spacedBy</span><span class="s2">(</span><span class="s3">4</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">)</span>
+    <span class="s2">) {</span>
+        <span class="s1">AsyncImage</span><span class="s2">(</span>
+            <span class="s1">model </span><span class="s2">= </span><span class="s1">icon</span><span class="s2">,</span>
+            <span class="s1">contentDescription </span><span class="s2">= </span><span class="s4">&quot;&quot;</span><span class="s2">,</span>
+            <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">size</span><span class="s2">(</span><span class="s3">10</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">)</span>
+        <span class="s2">)</span>
+        <span class="s1">Text</span><span class="s2">(</span>
+            <span class="s1">text </span><span class="s2">= </span><span class="s1">text</span><span class="s2">,</span>
+            <span class="s1">fontSize </span><span class="s2">= </span><span class="s3">10</span><span class="s2">.</span><span class="s1">sp</span><span class="s2">,</span>
+            <span class="s1">color </span><span class="s2">= </span><span class="s1">ReCoLaPrimaryText</span>
+        <span class="s2">)</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+
+<span class="s1">@Composable</span>
+<span class="s0">fun </span><span class="s1">BottomNavigationBar</span><span class="s2">(</span><span class="s1">modifier: Modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">) {</span>
+    <span class="s1">Box</span><span class="s2">(</span>
+        <span class="s1">modifier </span><span class="s2">= </span><span class="s1">modifier</span>
+            <span class="s2">.</span><span class="s1">fillMaxWidth</span><span class="s2">()</span>
+            <span class="s2">.</span><span class="s1">height</span><span class="s2">(</span><span class="s3">89</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">)</span>
+            <span class="s2">.</span><span class="s1">shadow</span><span class="s2">(</span>
+                <span class="s1">elevation </span><span class="s2">= </span><span class="s3">18.1</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">,</span>
+                <span class="s1">spotColor </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s3">0x40000000</span><span class="s2">),</span>
+                <span class="s1">ambientColor </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s3">0x40000000</span><span class="s2">)</span>
+            <span class="s2">)</span>
+            <span class="s2">.</span><span class="s1">background</span><span class="s2">(</span><span class="s1">ReCoLaHeaderBackground</span><span class="s2">)</span>
+            <span class="s2">.</span><span class="s1">padding</span><span class="s2">(</span><span class="s1">horizontal </span><span class="s2">= </span><span class="s3">34</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">),</span>
+        <span class="s1">contentAlignment </span><span class="s2">= </span><span class="s1">Alignment</span><span class="s2">.</span><span class="s1">Center</span>
+    <span class="s2">) {</span>
+        <span class="s1">Row</span><span class="s2">(</span>
+            <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">fillMaxWidth</span><span class="s2">(),</span>
+            <span class="s1">horizontalArrangement </span><span class="s2">= </span><span class="s1">Arrangement</span><span class="s2">.</span><span class="s1">SpaceBetween</span><span class="s2">,</span>
+            <span class="s1">verticalAlignment </span><span class="s2">= </span><span class="s1">Alignment</span><span class="s2">.</span><span class="s1">CenterVertically</span>
+        <span class="s2">) {</span>
+            <span class="s1">AsyncImage</span><span class="s2">(</span>
+                <span class="s1">model </span><span class="s2">= </span><span class="s4">&quot;https://api.builder.io/api/v1/image/assets/TEMP/065453cb9ba56163c167cd655f90ebe782093783?width=126&quot;</span><span class="s2">,</span>
+                <span class="s1">contentDescription </span><span class="s2">= </span><span class="s4">&quot;&quot;</span><span class="s2">,</span>
+                <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">size</span><span class="s2">(</span><span class="s3">63</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">)</span>
+            <span class="s2">)</span>
+            <span class="s1">Box</span><span class="s2">(</span>
+                <span class="s1">contentAlignment </span><span class="s2">= </span><span class="s1">Alignment</span><span class="s2">.</span><span class="s1">Center</span>
+            <span class="s2">) {</span>
+                <span class="s1">Box</span><span class="s2">(</span>
+                    <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span>
+                        <span class="s2">.</span><span class="s1">size</span><span class="s2">(</span><span class="s3">79</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">)</span>
+                        <span class="s2">.</span><span class="s1">background</span><span class="s2">(</span><span class="s1">ReCoLaWhite</span><span class="s2">, </span><span class="s1">CircleShape</span><span class="s2">)</span>
+                <span class="s2">)</span>
+                <span class="s1">AsyncImage</span><span class="s2">(</span>
+                    <span class="s1">model </span><span class="s2">= </span><span class="s4">&quot;https://api.builder.io/api/v1/image/assets/TEMP/8a2e58a0c11f9fc0af6705ce347f8322abdd1fa1?width=92&quot;</span><span class="s2">,</span>
+                    <span class="s1">contentDescription </span><span class="s2">= </span><span class="s4">&quot;&quot;</span><span class="s2">,</span>
+                    <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">size</span><span class="s2">(</span><span class="s3">46</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">)</span>
+                <span class="s2">)</span>
+            <span class="s2">}</span>
+            <span class="s1">AsyncImage</span><span class="s2">(</span>
+                <span class="s1">model </span><span class="s2">= </span><span class="s4">&quot;https://api.builder.io/api/v1/image/assets/TEMP/account_circle_icon.svg&quot;</span><span class="s2">,</span>
+                <span class="s1">contentDescription </span><span class="s2">= </span><span class="s4">&quot;&quot;</span><span class="s2">,</span>
+                <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">size</span><span class="s2">(</span><span class="s3">73</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">),</span>
+                <span class="s1">placeholder </span><span class="s2">= </span><span class="s1">painterResource</span><span class="s2">(</span><span class="s1">android</span><span class="s2">.</span><span class="s1">R</span><span class="s2">.</span><span class="s1">drawable</span><span class="s2">.</span><span class="s1">ic_menu_myplaces</span><span class="s2">)</span>
+            <span class="s2">)</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+
+<span class="s1">@Preview</span><span class="s2">(</span><span class="s1">showBackground </span><span class="s2">= </span><span class="s0">true</span><span class="s2">)</span>
+<span class="s1">@Composable</span>
+<span class="s0">fun </span><span class="s1">MainPagePreview</span><span class="s2">() {</span>
+    <span class="s1">TeamProjectTheme </span><span class="s2">{</span>
+        <span class="s1">MainPage</span><span class="s2">()</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+</pre>
+</body>
+</html>
